@@ -1,0 +1,407 @@
+/* =========================================
+   1. CONFIGURACIÓN GENERAL Y VARIABLES
+   ========================================= */
+:root {
+    --bg-center: #fffef0;       /* Amarillo blanquecino suave */
+    --bg-corner: #b2ebf2;       /* Cian claro en esquinas */
+    --text-dark: #0f172a;       /* Texto principal oscuro legible */
+    --text-muted: #334155;      /* Texto secundario */
+    --primary: #0284c7;         /* Azul cian vibrante */
+    --primary-dark: #0369a1;
+    --accent: #00bcd4;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    /* Degradado radial: centro amarillo blanquecino y esquinas cian */
+    background: radial-gradient(circle at center, var(--bg-center) 35%, var(--bg-corner) 100%);
+    background-attachment: fixed;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. BARRA DE NAVEGACIÓN (EFECTO CRISTAL)
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6%;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.8rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* =========================================
+   3. ENCABEZADO PRINCIPAL (HERO)
+   ========================================= */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 6%;
+}
+
+.hero-content {
+    max-width: 750px;
+    z-index: 1;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(2, 132, 199, 0.12);
+    color: var(--primary-dark);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #0284c7, #00acc1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.3);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--text-dark);
+    border: 1px solid rgba(15, 23, 42, 0.15);
+}
+
+.btn-secondary:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   4. CONTENEDOR PRINCIPAL Y TARJETAS
+   ========================================= */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 5% 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.card-section {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.card-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    position: relative;
+    display: inline-block;
+}
+
+.card-section h2::after {
+    content: "";
+    display: block;
+    width: 50%;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin-top: 0.3rem;
+}
+
+/* =========================================
+   5. SECCIÓN SOBRE MÍ
+   ========================================= */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.about-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 1.02rem;
+}
+
+/* =========================================
+   6. SECCIÓN HABILIDADES (GRID ADAPTABLE)
+   ========================================= */
+.skills-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid rgba(2, 132, 199, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+}
+
+.skill-card .icon {
+    font-size: 2.3rem;
+    display: block;
+    margin-bottom: 0.8rem;
+}
+
+.skill-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.skill-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   7. CARRUSEL DE INTERESES
+   ========================================= */
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+}
+
+.carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+}
+
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+    background: rgba(2, 132, 199, 0.35);
+    border-radius: 10px;
+}
+
+.carousel-item {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-caption {
+    padding: 1.2rem;
+}
+
+.carousel-caption h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-dark);
+}
+
+.carousel-caption p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   8. CONTACTO Y PIE DE PÁGINA
+   ========================================= */
+.contact-box {
+    text-align: center;
+}
+
+.contact-box h2::after {
+    margin: 0.3rem auto 0;
+}
+
+.contact-info {
+    margin-top: 1.2rem;
+    display: inline-block;
+    background: #ffffff;
+    padding: 1rem 1.8rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* =========================================
+   9. DISEÑO ADAPTABLE (TABLETS Y CELULARES)
+   ========================================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 4%;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.9rem;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-img {
+        width: 100%;
+        max-width: 320px;
+        height: 240px;
+    }
+
+    .card-section {
+        padding: 1.8rem 1.3rem;
+    }
+
+    .carousel-item {
+        flex: 0 0 82%;
+    }
+}
